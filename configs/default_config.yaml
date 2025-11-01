@@ -1,0 +1,115 @@
+# Zero-Shot Car Counting Configuration
+
+# Dataset paths
+data:
+  carpk:
+    root: "./datasets/CARPK_devkit/data"
+    images_dir: "Images"
+    annotations_dir: "Annotations"
+    train_split: "ImageSets/train.txt"
+    test_split: "ImageSets/test.txt"
+  
+  pucpr:
+    root: "./datasets/PUCPR+_devkit/data"
+    images_dir: "Images"
+    annotations_dir: "Annotations"
+    train_split: "ImageSets/train.txt"
+    test_split: "ImageSets/test.txt"
+
+# CLIP model configuration
+model:
+  name: "ViT-B/32"  # Options: ViT-B/32, ViT-B/16, ViT-L/14, RN50, RN101
+  device: "cuda"  # cuda or cpu
+  use_open_clip: false  # Use OpenCLIP instead of OpenAI CLIP
+  
+  # Text prompts for car detection
+  prompts:
+    single: "a photo of a car"
+    ensemble:
+      - "a photo of a car"
+      - "a car in a parking lot"
+      - "an aerial view of a car"
+      - "a vehicle"
+      - "an automobile"
+
+# Counting strategies
+counting:
+  strategy: "density"  # Options: density, peak_detection, patch_based, adaptive
+  
+  # Density-based parameters
+  density:
+    threshold: 0.25
+    normalization: "minmax"  # minmax, zscore, none
+    use_gaussian_filter: true
+    gaussian_sigma: 2.0
+    # Linear regression parameters for count estimation
+    # Formula: count = scale_factor * total_similarity + bias
+    # Tuned from training data: 43 cars = 1.5 * 28.95 + 0
+    scale_factor: 1.5  # Empirically determined
+    bias: 0.0          # Start with 0 for simplicity
+  
+  # Peak detection parameters
+  peak_detection:
+    min_distance: 10
+    threshold_abs: 0.3
+    threshold_rel: 0.6
+  
+  # Patch-based parameters
+  patch_based:
+    patch_size: 32
+    stride: 16
+    aggregation: "max"  # max, mean, weighted
+  
+  # Adaptive parameters
+  adaptive:
+    initial_threshold: 0.25
+    adjustment_factor: 0.05
+    max_iterations: 10
+
+# Image preprocessing
+preprocessing:
+  target_size: null  # [height, width] or null for original size
+  max_size: 1024  # Maximum dimension, maintains aspect ratio
+  normalize: true
+  
+# Evaluation settings
+evaluation:
+  batch_size: 1
+  save_visualizations: true
+  visualizations_dir: "./results/visualizations"
+  save_predictions: true
+  predictions_dir: "./results/predictions"
+  
+  # Metrics to compute
+  metrics:
+    - "mae"
+    - "rmse"
+    - "mse"
+    - "accuracy_within_k"  # K will be specified
+  
+  accuracy_k_values: [1, 2, 3, 5]
+
+# Experiment settings
+experiment:
+  name: "zero_shot_counting_baseline"
+  seed: 42
+  log_interval: 10
+  save_results: true
+  results_dir: "./results"
+
+# Visualization settings
+visualization:
+  similarity_map:
+    colormap: "jet"
+    save_format: "png"
+    dpi: 150
+  
+  comparison_plot:
+    figsize: [12, 8]
+    show_grid: true
+  
+  heatmap_overlay:
+    alpha: 0.5
+    show_counts: true
+
+
