@@ -54,8 +54,31 @@ Final Count
 
 ## 📊 Datasets
 
-- **CARPK**: 1,448 ảnh (990 train, 460 test)
-- **PUCPR+**: 125 ảnh (100 train, 25 test) với weather conditions
+⚠️ **NOTE:** Dataset images không được push lên GitHub (quá lớn). Bạn cần download riêng.
+
+### **CARPK Dataset**
+- **Số lượng**: 1,448 ảnh (990 train, 460 test)
+- **Download**: [CARPK Dataset](https://lafi.github.io/LPN/)
+- **Đặt vào**: `datasets/CARPK_devkit/data/Images/` và `Annotations/`
+
+### **PUCPR+ Dataset**  
+- **Số lượng**: 125 ảnh (100 train, 25 test)
+- **Weather**: Sunny, Rainy, Cloudy
+- **Download**: [PUCPR+ Dataset](http://www.inf.ufpr.br/vri/databases/)
+- **Đặt vào**: `datasets/PUCPR+_devkit/data/Images/` và `Annotations/`
+
+### **Cấu trúc thư mục:**
+```
+datasets/
+├── CARPK_devkit/data/
+│   ├── Images/       # Download và đặt ở đây
+│   ├── Annotations/  # Download và đặt ở đây
+│   └── ImageSets/    # ✅ Đã có
+└── PUCPR+_devkit/data/
+    ├── Images/       # Download và đặt ở đây
+    ├── Annotations/  # Download và đặt ở đây
+    └── ImageSets/    # ✅ Đã có
+```
 
 ---
 
